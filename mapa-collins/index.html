@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Mapa de Collins</title>
+<meta name="claude:search" content="Guía interactiva en español del Mapa de Jim Collins: cuatro etapas, doce principios, el multiplicador de la suerte y los tres resultados de una gran empresa. Se hace clic en cada principio para ver su definición, su pregunta guía, cómo aplicarlo a un caso de negocio y el papel de la tecnología. Incluye un diagnóstico por puntajes y una prueba para decidir cuándo invertir en tecnología. Parecido a un lienzo de estrategia o a un tablero de madurez organizacional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f4e9e4);--mut:light-dark(#5a4d48,#c2b1aa);
+--teal:light-dark(#0d7680,#5cc0c8);--cla:light-dark(#990f3d,#ee7a9b);--card:light-dark(#fff4f0,#2a201c);--line:light-dark(#e8bfb4,#4a3a34);--tealbg:light-dark(#0d7680,#0f5960)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:70ch}
+a{color:var(--teal)}
+.lede{font-size:18px;color:var(--mut);margin-top:10px}
+nav.scroll{display:flex;gap:18px;padding:10px 0 0;white-space:nowrap}
+nav.scroll a{font-weight:600;text-decoration:none}
+.scroll{overflow-x:auto}
+
+/* Mapa */
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 34px repeat(2,minmax(0,1fr)) minmax(0,.85fr);gap:10px;margin-top:22px}
+.lab{grid-row:1;font-weight:800;font-size:13px;color:var(--mut)}
+.lab.in1{grid-column:1/6}.lab.out{grid-column:6}
+.st{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:6px;padding:12px}
+.st h3{font-size:15px;color:var(--teal);margin-bottom:2px}
+.st small{font-size:13px;color:var(--mut)}
+.pb{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:6px;padding:10px;min-height:44px;cursor:pointer}
+.pb b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.pb:hover{border-color:var(--teal)}
+.pb:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cla);outline-offset:2px}
+.pb[aria-pressed=true]{background:var(--tealbg);border-color:var(--tealbg);color:#fff}
+.pb[aria-pressed=true] b{background:#fff;color:var(--tealbg)}
+.gate{display:flex;align-items:center;justify-content:center;position:relative}
+.gate::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed var(--cla)}
+.gate span{position:relative;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--bg);color:var(--cla);font-weight:800;font-size:13px;padding:8px 2px}
+.outs{background:var(--ink);color:var(--bg);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.outs h3{font-size:15px;color:var(--bg)}
+.outs .pb{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.outs .pb b{background:var(--bg);color:var(--ink)}
+.mult{grid-column:1/6}
+.mult .pb{width:100%;justify-content:center;border-style:dashed;border-color:var(--cla)}
+.arrow{grid-column:1/6;height:10px;border-bottom:3px solid var(--ink);position:relative;margin-top:-4px}
+.arrow::after{content:"";position:absolute;right:-2px;bottom:-8px;border:6px solid transparent;border-left:10px solid var(--ink)}
+.c1{grid-column:1;grid-row:2}.c2{grid-column:2;grid-row:2}.cg{grid-column:3;grid-row:2}.c3{grid-column:4;grid-row:2}.c4{grid-column:5;grid-row:2}.co{grid-column:6;grid-row:2/5}
+.mult{grid-row:4}.arrow{grid-row:3}
+@media(max-width:860px){
+.map{grid-template-columns:minmax(0,1fr)}
+.lab,.c1,.c2,.cg,.c3,.c4,.co,.mult,.arrow{grid-column:1;grid-row:auto}
+.arrow{display:none}
+.gate{min-height:40px}.gate::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:3px dashed var(--cla)}
+.gate span{writing-mode:horizontal-tb;transform:none;padding:2px 10px}
+}
+
+/* Detalle */
+.det{margin-top:18px;background:var(--card);border-radius:6px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
+.det .tag{font-size:13px;font-weight:600;color:var(--teal)}
+.det h2{margin:4px 0 12px}
+blockquote{margin:12px 0;padding-left:12px;border-left:3px solid var(--teal);font-style:italic;color:var(--mut)}
+.q{background:var(--tealbg);color:#fff;border-radius:6px;padding:12px 14px;margin:12px 0;font-weight:600}
+.q small{display:block;font-weight:400;opacity:.85;font-size:13px}
+ul{margin:4px 0 12px;padding-left:20px}li{margin-bottom:4px}
+.tech{border:2px solid var(--cla);border-radius:6px;padding:12px 14px;margin-top:6px}
+.tech h3{color:var(--cla);font-size:16px}
+.note{font-size:13px;color:var(--mut)}
+
+/* Escalera tecnologia */
+.dark{background:var(--ink);color:var(--bg)}
+.dark a{color:light-dark(#8fd7dd,#0d7680)}
+.dark .lede{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.rule{font-size:clamp(20px,2.6vw,28px);font-weight:600;max-width:34ch;line-height:1.3;margin:6px 0 20px}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.rung{border-radius:6px;padding:14px;background:color-mix(in srgb,var(--bg) 9%,transparent)}
+.rung .lv{display:inline-block;font-size:13px;font-weight:800;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+.lv.no{background:#c9c0bc;color:#1a1817}.lv.ver{background:#e6b84a;color:#1a1817}.lv.si{background:#5cc0c8;color:#06222e}.lv.cuid{background:#ee7a9b;color:#1a1817}
+.rung h3{font-size:16px}
+.rung p{font-size:15px}
+
+/* Diagnostico */
+.dg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:10px}
+@media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:600;font-size:15px}
+input[type=text],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr) 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.row span{font-size:15px}
+.row.first span{color:var(--cla);font-weight:800}
+@media(max-width:480px){.row{grid-template-columns:28px minmax(0,1fr)}.row select{grid-column:2}}
+.sh{font-size:13px;font-weight:800;color:var(--teal);margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+button.b{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.b.pri{background:var(--ink);color:var(--bg)}
+.res{background:var(--card);border-radius:6px;padding:18px;position:sticky;top:12px;align-self:start}
+@media(max-width:900px){.res{position:static}}
+.verdict{font-size:20px;font-weight:800;line-height:1.2;padding:12px 14px;border-radius:6px;margin:8px 0 12px}
+.v-r{background:#990f3d;color:#fff}.v-a{background:#e6b84a;color:#1a1817}.v-v{background:#0d7680;color:#fff}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:12px;border-radius:3px;background:var(--teal)}
+.bars .tr{background:var(--line);border-radius:3px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;font-weight:400}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
+.big{font-size:40px;font-weight:800;line-height:1;color:var(--cla)}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 28px}
+.cases h3{color:var(--teal)}
+footer{font-size:14px;color:var(--mut)}
+footer ul{columns:2 260px}
+@media(prefers-reduced-motion:no-preference){.pb{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:0">
+<div class="in">
+<h1>El Mapa de Jim Collins, aplicado a casos de negocio</h1>
+<p class="lede">Doce principios en cuatro etapas llevan a tres resultados. Haz clic en cualquier principio para consultarlo. La línea punteada marca dónde entra la tecnología: como acelerador, nunca como punto de partida.</p>
+<nav class="scroll"><a href="#mapa">Mapa</a><a href="#tecnologia">Lugar de la tecnología</a><a href="#diagnostico">Diagnóstico</a><a href="#usos">Usos del artefacto</a><a href="#fuentes">Fuentes</a></nav>
+</div>
+</header>
+
+<section class="band" id="mapa" style="padding-top:8px">
+<div class="in">
+<div class="map" id="map">
+ <div class="lab in1">Entradas: el camino</div>
+ <div class="lab out">Salidas: el destino</div>
+ <div class="st c1"><h3>Etapa 1</h3><small>Personas disciplinadas</small><div id="s1" style="display:contents"></div></div>
+ <div class="st c2"><h3>Etapa 2</h3><small>Pensamiento disciplinado</small><div id="s2" style="display:contents"></div></div>
+ <div class="gate cg" aria-hidden="true"><span>Aquí entra la tecnología</span></div>
+ <div class="st c3"><h3>Etapa 3</h3><small>Acción disciplinada</small><div id="s3" style="display:contents"></div></div>
+ <div class="st c4"><h3>Etapa 4</h3><small>Construir para perdurar</small><div id="s4" style="display:contents"></div></div>
+ <div class="outs co"><h3>Qué es una gran empresa</h3><div id="so" style="display:contents"></div></div>
+ <div class="arrow" aria-hidden="true"></div>
+ <div class="mult" id="sm"></div>
+</div>
+
+<article class="det" id="det" aria-live="polite"></article>
+</div>
+</section>
+
+<section class="band dark" id="tecnologia">
+<div class="in">
+<h2>La tecnología acelera una grandeza que ya existe; no la crea</h2>
+<p class="rule">“Technology is an accelerator of greatness already in place, never the principal cause of greatness or decline.”</p>
+<p class="lede">En el estudio <i>Good to Great</i>, el 80% de los ejecutivos entrevistados no mencionó la tecnología entre los cinco factores principales de su transformación. Aun así, las 11 empresas se volvieron pioneras en tecnología, y lo hicieron después de su ruptura, por lo general años después. Nucor apostó por la colada continua de planchón delgado más de diez años después de empezar a superar al mercado. Las lecturas que Collins asigna a la pregunta 5 (el Erizo) incluyen el capítulo de <i>Good to Great</i> sobre aceleradores tecnológicos. Por eso la tecnología se decide justo al pasar del pensamiento a la acción.</p>
+<div class="ladder" id="ladder"></div>
+<p class="note" style="margin-top:14px;color:inherit;opacity:.75">La cita, las cifras y el caso Nucor son de Collins (“How Great Companies Tame Technology”, Newsweek, 2002). Los niveles de esta escalera y su redacción son una interpretación aplicada para casos de negocio.</p>
+</div>
+</section>
+
+<section class="band" id="diagnostico">
+<div class="in">
+<h2>Diagnostica un caso real</h2>
+<p>Califica cada principio de 0 a 4. El orden importa: el primer principio con puntaje menor a 3 es tu cuello de botella, aunque los siguientes salgan bien calificados. La prueba de tecnología te dice si una inversión tecnológica es un acelerador o una apuesta de salvación.</p>
+<p class="note">Abre con un caso de ejemplo inventado (una distribuidora regional). Usa “Limpiar” para capturar el tuyo. Tus datos se guardan solo en este navegador.</p>
+<div class="dg">
+ <div>
+  <label for="caso">Caso o unidad de negocio</label>
+  <input type="text" id="caso">
+  <label for="tec" style="display:block;margin-top:12px">Iniciativa tecnológica que se evalúa</label>
+  <input type="text" id="tec">
+  <div id="rows"></div>
+  <div class="sh">Prueba de tecnología: marca lo que se cumple</div>
+  <div id="checks"></div>
+  <label for="notas" style="display:block;margin-top:12px">Hechos brutales y notas</label>
+  <textarea id="notas"></textarea>
+  <div class="btns">
+   <button class="b" id="ejemplo" type="button">Cargar ejemplo</button>
+   <button class="b" id="limpiar" type="button">Limpiar</button>
+   <button class="b" id="deshacer" type="button" disabled>Deshacer</button>
+  </div>
+ </div>
+ <aside class="res" id="res"></aside>
+</div>
+</div>
+</section>
+
+<section class="band" id="usos" style="background:var(--card)">
+<div class="in">
+<h2>Para qué sirve este artefacto, y para qué no</h2>
+<div class="cases" id="cases"></div>
+</div>
+</section>
+
+<footer class="band" id="fuentes">
+<div class="in">
+<h3 style="color:var(--ink)">Fuentes oficiales consultadas (jimcollins.com, diciembre 2026)</h3>
+<ul id="src"></ul>
+<p>El Mapa, sus conceptos y las doce preguntas son © Jim Collins / The Good to Great Project LLC. Aquí aparecen resumidos en español con palabras propias y traducción libre, para uso personal o interno, con citas breves en inglés. Para el texto completo, consulta las fuentes. La escala 0–4, la prueba de tecnología y los veredictos son una herramienta de apoyo, no el <a href="https://www.jimcollins.com/tools/diagnostic-tool.pdf">Good to Great Diagnostic Tool</a> oficial.</p>
+</div>
+</footer>
+
+<script>
+{
+const U='https://www.jimcollins.com/concepts/';
+const P=[
+{n:1,s:1,t:'Cultivar liderazgo Nivel 5',k:'Good to Great',u:U+'level-five-leadership.html',
+d:'Combinación poderosa de humildad personal y voluntad indomable. El líder Nivel 5 es muy ambicioso, pero su ambición es primero para la causa y la organización, no para sí mismo. Suele ser reservado, y motiva más con estándares inspirados que con una personalidad inspiradora. Todas las transiciones de bueno a grandioso del estudio empezaron con un líder Nivel 5.',
+c:'ambition is first and foremost for the cause, for the organization and its purpose, not themselves.',
+q:'¿En qué punto de nuestro camino hacia el liderazgo Nivel 5 estamos?',
+a:['Identifica quién patrocina el caso: ¿sirve a la causa o a su propia imagen?','Observa quién da el crédito a otros cuando sale bien y asume la responsabilidad cuando sale mal.','Collins sostiene que la mayoría tiene la semilla y puede desarrollarla con reflexión, mentores y experiencias significativas.'],
+w:'El proyecto depende del carisma de su promotor, o se busca un “líder salvador”.',
+x:'No aplica. La tecnología no sustituye al liderazgo. Un proyecto tecnológico sin un patrocinador Nivel 5 suele terminar como vitrina personal.'},
+{n:2,s:1,t:'Primero quién, luego qué',k:'Good to Great',u:U+'first-who-then-what.html',
+d:'Primero se sube a las personas correctas al autobús (y se baja a las incorrectas), con las correctas en los asientos clave. Solo entonces se decide a dónde manejar. Ante el caos, la mejor “estrategia” es un autobús lleno de gente que se adapte y rinda brillantemente pase lo que pase. La compensación sirve para atraer y retener a las personas correctas, no para sacar buenas conductas de las incorrectas.',
+c:'Great vision without great people is irrelevant.',
+q:'¿Practicamos “primero quién”, con las personas correctas en el autobús y en los asientos clave?',
+a:['Lista los asientos clave del caso y marca cuáles tienen a la persona correcta.','Antes de elegir la solución, nombra a su dueño y a quien la operará.','Collins aclara que la burocracia compensa la falta de disciplina y de competencia, algo que casi desaparece con la gente correcta.'],
+w:'Crecer más rápido de lo que se pueden llenar los asientos clave con la gente correcta (esto ya es la etapa 2 del declive).',
+x:'Va después del quién. La herramienta se elige para la gente correcta; nunca se compra para compensar a la incorrecta con más control.'},
+{n:3,s:2,t:'Abrazar el genio del Y',k:'Built to Last',u:U+'genius-of-the-and.html',
+d:'Se rechaza la “tiranía del O”, que obliga a elegir entre A o B, y se busca ambos extremos a la vez: propósito Y utilidad, continuidad Y cambio, libertad Y responsabilidad, disciplina Y creatividad, humildad Y voluntad, análisis empírico Y acción decisiva. No se trata de un equilibrio a medias: hay que ser muy bueno en las dos cosas al mismo tiempo.',
+c:'Builders of greatness reject the "Tyranny of the OR" and embrace the "Genius of the AND."',
+q:'¿Dónde debemos reemplazar la tiranía del O por el genio del Y?',
+a:['Escribe los dilemas del caso (costo o calidad, rapidez o control) y reformúlalos como Y.','Pregunta qué diseño permitiría lograr ambos extremos.'],
+w:'Las decisiones se plantean como dicotomías falsas, o se “balancea” todo a la mitad.',
+x:'Plantea la tecnología como un Y: eficiencia Y servicio, automatización Y criterio humano. No la plantees como “la máquina o la gente”.'},
+{n:4,s:2,t:'Enfrentar los hechos brutales (paradoja Stockdale)',k:'Good to Great',u:U+'confront-the-brutal-facts.html',
+d:'Hay que mantener una fe inquebrantable en que se prevalecerá al final y, a la vez, tener la disciplina de enfrentar los hechos más brutales de la realidad actual. El líder crea un clima donde la verdad se escucha: ser escuchado no es lo mismo que “tener tu turno para hablar”. Churchill creó una Oficina Estadística fuera de la cadena de mando para recibir hechos sin filtro. Los que no salieron del campo de prisioneros fueron los optimistas: “saldremos para Navidad”.',
+c:'You must never confuse faith that you will prevail in the end… with the discipline to confront the most brutal facts of your current reality.',
+q:'¿Cuáles son los hechos brutales, y cómo podemos vivir mejor la paradoja Stockdale?',
+a:['Reúne los datos sin maquillaje: márgenes reales, retrabajo, clientes perdidos, atrasos.','Haz autopsias sin culpables y separa la fe en el resultado del plazo optimista.'],
+w:'La personalidad del líder se vuelve la realidad principal, la gente filtra las malas noticias o se prometen fechas ilusorias.',
+x:'Aquí la tecnología tiene un papel legítimo de apoyo: datos confiables y sin filtro, una “oficina estadística”. Sirve para ver la realidad, no para decidir por ti.'},
+{n:5,s:2,t:'Clarificar el concepto del Erizo',k:'Good to Great',u:U+'the-hedgehog-concept.html',
+d:'Es un concepto simple y cristalino que sale de entender a fondo dónde se cruzan tres círculos: (1) lo que te apasiona profundamente, (2) aquello en lo que puedes ser el mejor del mundo y (3) lo que mejor mueve tu motor económico o de recursos. No es una meta ni una intención de ser el mejor, sino entender en qué puedes serlo. Exige superar la “maldición de la competencia”: ser bueno en algo no basta.',
+c:'A Hedgehog Concept is not a goal to be the best… It is an understanding of what you can be the best at.',
+q:'¿Tomamos decisiones disciplinadas dentro de los tres círculos del concepto del Erizo?',
+a:['Prueba el caso contra los tres círculos; si falla uno, no es Erizo.','Define el denominador económico, del tipo “utilidad por X”.','Haz una lista de “dejar de hacer” con lo que está fuera de los círculos.'],
+w:'Comportarse como zorro: disperso e inconsistente, con metas que salen de la bravuconería y no del entendimiento.',
+x:'Es la puerta de la tecnología. Primero el modelo cabe en los tres círculos; después la tecnología potencia esas variables y nunca las reemplaza. Pregunta clave: ¿esta tecnología encaja directamente en nuestro Erizo?'},
+{n:6,s:3,t:'Generar impulso con el volante',k:'Good to Great · Turning the Flywheel',u:U+'the-flywheel.html',
+d:'Ninguna transformación ocurre de un golpe: no hay programa grandioso, innovación definitiva ni momento milagroso. Es como empujar un volante enorme y pesado, vuelta tras vuelta y en una dirección constante, hasta la ruptura y más allá. Lo contrario es el “ciclo de la perdición”: lanzar programas con bombo, frenar, cambiar de dirección y volver a empezar. El volante cobra impulso cuando el pensamiento disciplinado se encuentra con la acción disciplinada.',
+c:'there is no single defining action, no grand program, no one killer innovation, no solitary lucky break, no miracle moment.',
+q:'¿Cuál es nuestro volante y hasta dónde puede llegar?',
+a:['Dibuja el volante como 4 a 6 componentes en cadena causal que se cierra sobre sí misma.','Ubica el componente que hoy frena el giro.'],
+w:'Iniciativas con fanfarria para “motivar a la tropa” y cambios de rumbo cada año.',
+x:'Aquí la tecnología acelera. Se aplica a un componente concreto de un volante que ya gira. Los buenos-a-grandiosos se volvieron pioneros en tecnología después de la ruptura, no antes.'},
+{n:7,s:3,t:'Lograr la ruptura con la marcha de 20 millas',k:'Great by Choice',u:U+'twenty-mile-march.html',
+d:'Las empresas que prevalecen en la turbulencia se imponen una marca de desempeño exigente y la cumplen con gran consistencia, como cruzar Estados Unidos caminando 20 millas diarias, haga frío o calor. La marcha tiene un mínimo y también un tope: no se excede en los buenos tiempos. Pone orden en el desorden y solo funciona si se cumple año tras año. Las recetas SMaC (específicas, metódicas y consistentes) son el código operativo de esa marcha.',
+c:'The march imposes order amidst disorder, discipline amidst chaos, and consistency amidst uncertainty.',
+q:'¿Adoptamos la disciplina de la marcha de 20 millas en cada elemento de nuestro volante?',
+a:['Fija un marcador por componente del volante, con mínimo y tope, y mídelo con una frecuencia fija.','Escribe la receta SMaC del caso; según Collins, cambia como máximo un 20% por década.'],
+w:'Grandes saltos cuando todo va bien y esperar en la tienda cuando va mal.',
+x:'La tecnología mide la marcha y la vuelve repetible: automatiza los marcadores y estandariza la receta SMaC.'},
+{n:8,s:3,t:'Renovar y extender: balas, luego balas de cañón',k:'Great by Choice',u:U+'fire-bullets-then-cannonballs.html',
+d:'Primero se disparan balas: experimentos de bajo costo, bajo riesgo y poca distracción, para calibrar la puntería. Con validación empírica, se dispara la bala de cañón, es decir, se concentran los recursos en la línea ya calibrada. Los cañones calibrados se asocian con resultados enormes; los no calibrados, con el desastre. Así se renueva y extiende el volante sin pivotear de un volante a otro (Apple: Mac, luego iPod, luego iPhone).',
+c:'Calibrated cannonballs correlate with outsized results; uncalibrated cannonballs correlate with disaster.',
+q:'¿Qué balas y balas de cañón debemos disparar para renovar y extender nuestro volante?',
+a:['Diseña el piloto: alcance chico, costo acotado y una métrica de éxito clara.','Escala solo con evidencia de uso real, no por entusiasmo.'],
+w:'Implementaciones de golpe, a escala completa y sin piloto.',
+x:'Es la puerta operativa de toda tecnología nueva: primero una bala (piloto con evidencia) y después el cañón (despliegue completo).'},
+{n:9,s:4,t:'Practicar la paranoia productiva',k:'Great by Choice · How the Mighty Fall',u:U+'productive-paranoia.html',
+d:'Hay que asumir que las condiciones pueden cambiar de forma violenta y rápida, y preguntarse “¿y si…?” sin descanso. Se construyen reservas, se mantienen márgenes de seguridad grandes, se acota el riesgo y se evitan métodos y tecnologías no probados que puedan exponer a la calamidad. Solo se aprende de los errores que se sobreviven. Sirve para evitar las 5 etapas del declive: (1) arrogancia nacida del éxito, (2) búsqueda indisciplinada de más, (3) negar el riesgo y el peligro, (4) buscar la salvación y (5) capitular ante la irrelevancia o la muerte.',
+c:'The only mistakes you can learn from are the ones you survive.',
+q:'¿Hacia dónde debemos canalizar la paranoia productiva para evitar las cinco etapas del declive?',
+a:['Escribe los escenarios “¿y si…?” del caso y la reserva que cubre cada uno.','Revisa si ya hay señales de las etapas 1 a 3 del declive.'],
+w:'Se descartan los datos negativos y se culpa a factores externos (etapa 3), o se busca un golpe salvador (etapa 4).',
+x:'Tiene doble filo. Vigila la disrupción tecnológica como amenaza. Y nunca uses la tecnología como salvación: entre los “salvadores” típicos de la etapa 4, Collins menciona el producto que lo cambiará todo y la estrategia audaz pero no probada.'},
+{n:10,s:4,t:'Construir relojes más que dar la hora',k:'Built to Last',u:U+'clock-building-not-time-telling.html',
+d:'Dirigir como visionario carismático, un “genio con mil ayudantes”, es dar la hora. Formar una cultura que prospere mucho más allá de cualquier líder es construir el reloj. Buscar una sola gran idea es dar la hora; construir una organización que genere muchas grandes ideas durante mucho tiempo es construir relojes. La mayor creación de un líder así es la propia empresa.',
+c:'Enduring greatness requires clock building.',
+q:'¿Hemos pasado de dar la hora a construir relojes?',
+a:['Identifica lo que hoy depende de una sola persona y conviértelo en mecanismo, proceso y sucesión.'],
+w:'Si el líder o el experto se va, el caso se cae.',
+x:'La tecnología bien usada es parte del reloj: sistemas que institucionalizan lo que funciona, más allá de las personas.'},
+{n:11,s:4,t:'Preservar el núcleo y estimular el progreso (BHAG)',k:'Built to Last',u:U+'preserve-the-core-stimulate-progress.html',
+d:'Las grandes organizaciones viven una dualidad: valores y propósito atemporales que no cambian, y un impulso incansable de progreso (cambio, mejora, innovación, renovación). Distinguen los valores centrales, que nunca cambian, de las estrategias y prácticas, que se adaptan siempre, y usan mecanismos tangibles “con dientes”. Una BHAG (meta grande, peluda y audaz) es una forma poderosa de estimular el progreso: es clara, convincente, tiene línea de meta y exige urgencia diaria.',
+c:'core values (which never change), and operating strategies and cultural practices (which endlessly adapt).',
+q:'¿Cómo podemos encarnar mejor “preservar el núcleo y estimular el progreso”, y necesitamos una BHAG?',
+a:['Separa en dos columnas el núcleo (valores y propósito) y las prácticas (lo que puede cambiar).','Si el caso necesita una BHAG, debe entenderse sin explicación.'],
+w:'Se confunden prácticas con valores y no se cambia nada, o se cambia todo, valores incluidos.',
+x:'La tecnología siempre es práctica, nunca núcleo: cambia cuantas veces haga falta. El propósito no.'},
+{n:12,s:5,t:'Obtener un alto retorno sobre la suerte',k:'Great by Choice',u:U+'return-on-luck.html',
+d:'Las grandes empresas no tuvieron más suerte que sus comparables: ni más buena suerte, ni menos mala, ni mejor momento. Obtuvieron un mayor retorno de la suerte que les tocó. No es una etapa: atraviesa todo el mapa como un multiplicador 10X. La pregunta no es si tendrás suerte, sino qué harás con la suerte que tengas, buena o mala.',
+c:'The critical question is not, Will you get luck? but What will you do with the luck that you get?',
+q:'¿Cuál es nuestro retorno sobre la suerte, buena o mala, y cómo podemos aumentarlo?',
+a:['Registra los eventos de suerte recientes y lo que se hizo con cada uno.','Prepara las capacidades necesarias para aprovechar el próximo.'],
+w:'Atribuir los resultados a la suerte, o desperdiciar la buena suerte.',
+x:'Una ola tecnológica nueva es un evento de suerte que le llega a todos al mismo tiempo, como la Altair a miles de programadores además de Gates. La diferencia es el retorno que le sacas.'}
+];
+const O=[
+{n:'A',t:'Resultados superiores',u:U+'outputs.html',d:'Ganar en tu juego. En los negocios se mide con resultados financieros (retorno sobre el capital invertido) y con el logro del propósito; en el sector social, con resultados y eficiencia al cumplir la misión. Un equipo que no gana campeonatos no es grande.',q:'¿Ganamos en nuestro juego de forma consistente?'},
+{n:'B',t:'Impacto distintivo',u:U+'outputs.html',d:'Una contribución tan única, hecha con tal excelencia, que si la organización desapareciera dejaría un hueco difícil de llenar. Grande no es lo mismo que grandioso: el pequeño restaurante local que todos extrañarían también cuenta.',q:'Si nuestra organización desapareciera, ¿quién la extrañaría y por qué?'},
+{n:'C',t:'Permanencia',u:U+'outputs.html',d:'Prosperar durante mucho tiempo, más allá de cualquier idea, oportunidad, ciclo tecnológico o programa bien financiado. Rebotar más fuerte tras los golpes y no depender de un líder extraordinario. Llegar de bueno a grandioso nunca termina.',q:'¿Seguiríamos siendo grandes sin el líder actual?'}
+];
+const SN={1:'Etapa 1 · Personas disciplinadas',2:'Etapa 2 · Pensamiento disciplinado',3:'Etapa 3 · Acción disciplinada',4:'Etapa 4 · Construir para perdurar',5:'Multiplicador 10X · atraviesa todo el mapa'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(id,num,t)=>`<button class="pb" type="button" data-id="${id}" aria-pressed="false"><b>${num}</b><span>${esc(t)}</span></button>`;
+[1,2,3,4].forEach(s=>{document.getElementById('s'+s).innerHTML=P.filter(p=>p.s===s).map(p=>btn('p'+p.n,p.n,p.t)).join('')});
+document.getElementById('sm').innerHTML=btn('p12',12,'Amplificado por el multiplicador 10X: obtener un alto retorno sobre la suerte');
+document.getElementById('so').innerHTML=O.map(o=>btn('o'+o.n,o.n,o.t)).join('');
+
+const det=document.getElementById('det');
+function show(id){
+ document.querySelectorAll('.pb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ if(id[0]==='o'){const o=O.find(x=>'o'+x.n===id);
+  det.innerHTML=`<div><div class="tag">Salida ${o.n} · cómo se sabe que una empresa es grande</div><h2>${esc(o.t)}</h2><p>${esc(o.d)}</p><p class="note">Fuente: <a href="${o.u}">Outputs — jimcollins.com</a></p></div><div><div class="q">${esc(o.q)}<small>Pregunta de verificación para tu caso (no es una de las doce de Collins)</small></div><p>Las salidas definen el destino; las entradas (los doce principios) son el camino. Collins advierte que en cuanto te consideras grande, empieza tu deslizamiento hacia la mediocridad.</p></div>`;
+ } else {const p=P.find(x=>'p'+x.n===id);
+  det.innerHTML=`<div><div class="tag">${SN[p.s]} · principio ${p.n} de 12 · ${esc(p.k)}</div><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><blockquote>“${esc(p.c)}”</blockquote><div class="q">${esc(p.q)}<small>Pregunta ${p.n} de las doce de Collins (traducción libre)</small></div><p class="note">Fuente: <a href="${p.u}">${p.u.replace('https://www.','')}</a></p></div>
+  <div><h3>Cómo aplicarlo a un caso</h3><ul>${p.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Señal de alarma</h3><p>${esc(p.w)}</p><div class="tech"><h3>Papel de la tecnología aquí</h3><p style="margin:0">${esc(p.x)}</p></div><p class="note" style="margin-top:8px">Columna derecha: interpretación aplicada a partir del texto de Collins.</p></div>`;}
+}
+document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('.pb');if(b)show(b.dataset.id)});
+show('p5');
+
+const L=[
+{lv:'no',l:'No aplica',t:'Etapa 1 · Personas',d:'La tecnología no compra liderazgo Nivel 5 ni gente correcta. Primero el quién, después la herramienta.'},
+{lv:'ver',l:'Solo para ver',t:'Etapa 2 · Pensamiento',d:'Datos sin filtro para enfrentar los hechos brutales. Filtro de entrada: ¿la tecnología encaja en los tres círculos del Erizo?'},
+{lv:'si',l:'Aquí acelera',t:'Etapa 3 · Acción',d:'Acelera un componente concreto del volante, mide la marcha de 20 millas y entra como bala antes de ser cañón.'},
+{lv:'cuid',l:'Vigilar, sin salvadores',t:'Etapa 4 · Perdurar',d:'Vigila la disrupción, nunca la uses como salvación, úsala como mecanismo del reloj y trátala como práctica, no como núcleo.'},
+{lv:'si',l:'Multiplica',t:'Retorno sobre la suerte',d:'Cada ola tecnológica le llega a todos. Gana quien le saca más retorno, porque ya tenía las etapas 1 a 3 en su lugar.'}];
+document.getElementById('ladder').innerHTML=L.map(r=>`<div class="rung"><span class="lv ${r.lv}">${r.l}</span><h3>${r.t}</h3><p>${r.d}</p></div>`).join('');
+
+const LV=['0 · No existe','1 · Incipiente','2 · Parcial','3 · Sólido','4 · Ejemplar'];
+const C=[
+{id:'k1',t:'Tiene dueño correcto, una persona en un asiento clave',p:2},
+{id:'k2',t:'Encaja directamente en los tres círculos del Erizo',p:5},
+{id:'k3',t:'Acelera un componente identificado de un volante que ya gira',p:6},
+{id:'k4',t:'Mejora un marcador medible de la marcha de 20 millas',p:7},
+{id:'k5',t:'Ya se probó como bala, con evidencia empírica',p:8},
+{id:'k6',t:'No se presenta como salvación ni como apuesta que lo cambiará todo',p:9},
+{id:'k7',t:'El riesgo está acotado: si falla, la empresa sobrevive',p:9}];
+const EX={caso:'Distribuidora regional de materiales',tec:'Plataforma de IA para pronóstico de inventario',notas:'Margen bruto cayó 3 puntos en 2 años; 18% de pedidos con faltante; el director comercial concentra las relaciones clave.',sc:[3,2,3,2,2,1,2,1,2,1,3,2],ck:{k1:false,k2:true,k3:false,k4:true,k5:false,k6:false,k7:true}};
+const blank=()=>({caso:'',tec:'',notas:'',sc:Array(12).fill(null),ck:{}});
+let st=JSON.parse(JSON.stringify(EX)),prev=null;
+
+document.getElementById('rows').innerHTML=[1,2,3,4,5].map(s=>`<div class="sh">${SN[s]}</div>`+P.filter(p=>p.s===s).map(p=>`<div class="row" id="r${p.n}"><b>${p.n}</b><span>${esc(p.t)}</span><select id="sc${p.n}" aria-label="Puntaje del principio ${p.n}"><option value="">Sin calificar</option>${LV.map((l,i)=>`<option value="${i}">${l}</option>`).join('')}</select></div>`).join('')).join('');
+document.getElementById('checks').innerHTML=C.map(c=>`<label class="chk"><input type="checkbox" id="${c.id}"><span>${esc(c.t)} <span class="note">(principio ${c.p})</span></span></label>`).join('');
+
+const $=i=>document.getElementById(i);
+function fill(){$('caso').value=st.caso;$('tec').value=st.tec;$('notas').value=st.notas;P.forEach(p=>$('sc'+p.n).value=st.sc[p.n-1]??'');C.forEach(c=>$(c.id).checked=!!st.ck[c.id]);calc()}
+function read(){st.caso=$('caso').value;st.tec=$('tec').value;st.notas=$('notas').value;st.sc=P.map(p=>$('sc'+p.n).value===''?null:+$('sc'+p.n).value);C.forEach(c=>st.ck[c.id]=$(c.id).checked)}
+let summary='';
+function calc(){
+ const sc=st.sc,rated=sc.filter(v=>v!==null).length;
+ const first=P.find(p=>sc[p.n-1]===null||sc[p.n-1]<3);
+ document.querySelectorAll('.row').forEach(r=>r.classList.toggle('first',first&&r.id==='r'+first.n));
+ const avg=s=>{const v=P.filter(p=>p.s===s).map(p=>sc[p.n-1]).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+ const bars=[1,2,3,4,5].map(s=>{const a=avg(s);return `<div><span>${['','Personas','Pensamiento','Acción','Perdurar','Suerte'][s]}</span><span class="tr"><i style="width:${a===null?0:a/4*100}%"></i></span><span>${a===null?'—':a.toFixed(1)}</span></div>`}).join('');
+ const low=n=>sc[n-1]===null||sc[n-1]<3;
+ const base=[1,2,4,5].filter(low);
+ const ckn=C.filter(c=>st.ck[c.id]).length;
+ let cls,v,why;
+ if(base.length){cls='v-r';v='Rojo: no es momento de una bala de cañón tecnológica';why=`Falta base en ${base.map(n=>'principio '+n).join(', ')}. Solo caben balas pequeñas que ayuden a ver los hechos brutales. Trabaja primero el principio ${base[0]}: ${P[base[0]-1].t.toLowerCase()}.`}
+ else if(low(6)){cls='v-a';v='Ámbar: define primero el volante';why='Sin un volante claro, la tecnología no tiene qué acelerar. Dibuja el volante y elige el componente; mientras tanto, solo balas.'}
+ else if(low(8)||!st.ck.k5){cls='v-a';v='Ámbar: dispara balas antes del cañón';why='La base es sólida, pero falta calibrar. Haz un piloto acotado con una métrica clara antes del despliegue.'}
+ else if(ckn<6){cls='v-a';v='Ámbar: la iniciativa no pasa completa la prueba de tecnología';why=`La organización está lista, pero esta iniciativa cumple ${ckn} de 7 criterios. Revisa los que no se cumplen.`}
+ else{cls='v-v';v='Verde: la tecnología puede acelerar el volante';why='Dispara el cañón sobre la línea calibrada, con reservas y riesgo acotado (paranoia productiva).'}
+ const dec=low(9)?'<p class="note">Atención: con la paranoia productiva baja, revisa las señales de las etapas 1 a 3 del declive.</p>':'';
+ $('res').innerHTML=`<div class="note">${esc(st.caso||'Caso sin nombre')}</div><div class="sh" style="margin-top:4px">Trabaja aquí primero</div><div class="big">${first?first.n:'✓'}</div><p style="font-weight:600">${first?esc(first.t):'Los 12 principios están en 3 o más. Sigue revisando las salidas.'}</p><div class="bars">${bars}</div><div class="sh">Veredicto sobre la tecnología${st.tec?': '+esc(st.tec):''}</div><div class="verdict ${cls}">${v}</div><p>${esc(why)}</p>${dec}<p class="note">${rated} de 12 principios calificados · prueba de tecnología ${ckn}/7</p><button class="b pri" id="copiar" type="button">Copiar resumen</button> <span id="cmsg" class="note" role="status"></span>`;
+ summary=`Mapa de Collins — ${st.caso||'Caso'}\nIniciativa: ${st.tec||'—'}\nCuello de botella: ${first?first.n+'. '+first.t:'ninguno'}\nVeredicto: ${v}. ${why}\nPuntajes: ${P.map(p=>p.n+'='+(sc[p.n-1]??'—')).join(', ')}\nPrueba de tecnología: ${ckn}/7\nNotas: ${st.notas||'—'}`;
+ try{localStorage.setItem('mapaCollins.v1',JSON.stringify(st))}catch(e){}
+}
+document.getElementById('diagnostico').addEventListener('input',()=>{read();calc()});
+document.getElementById('diagnostico').addEventListener('change',()=>{read();calc()});
+$('res').addEventListener('click',async e=>{if(e.target.id!=='copiar')return;try{await navigator.clipboard.writeText(summary);$('cmsg').textContent='Copiado.'}catch(err){$('cmsg').textContent='No se pudo copiar en este visor.'}});
+function setState(n){prev=JSON.parse(JSON.stringify(st));st=n;$('deshacer').disabled=false;fill()}
+$('ejemplo').addEventListener('click',()=>setState(JSON.parse(JSON.stringify(EX))));
+$('limpiar').addEventListener('click',()=>setState(blank()));
+$('deshacer').addEventListener('click',()=>{if(prev){st=prev;prev=null;$('deshacer').disabled=true;fill()}});
+
+const H=window.claude?.hot;
+function start(d){
+ let s=d&&d.st;
+ if(!s){try{s=JSON.parse(localStorage.getItem('mapaCollins.v1')||'null')}catch(e){}}
+ if(s&&Array.isArray(s.sc))st=s;
+ fill();
+}
+H?.snapshot?.(()=>({st}));
+H?.ready?H.ready(start):start(H?.data??{});
+
+const K=[
+{t:'Antes de aprobar una inversión tecnológica',d:'ERP, IA, automatización o una plataforma digital. Califica la organización y pasa la iniciativa por la prueba de siete criterios. El veredicto distingue un acelerador de una apuesta de salvación.'},
+{t:'Revisión estratégica anual',d:'Collins sugiere trabajar las doce preguntas en equipo, una por mes durante un año. Usa el mapa en cada sesión y captura los hechos brutales.'},
+{t:'Diagnóstico de una unidad o un proyecto',d:'El mapa también aplica a un área o “minibús” dentro de la empresa. El cuello de botella dice dónde invertir primero la atención del líder.'},
+{t:'Ordenar un portafolio de iniciativas',d:'Ubica cada iniciativa en su etapa. Las de etapa 3 o 4 que dependen de un principio débil de las etapas 1 o 2 van después.'},
+{t:'Alerta temprana de declive',d:'El principio 9 incluye las cinco etapas del declive. Si la empresa crece más rápido que su capacidad de llenar asientos clave, o descarta datos negativos, actúa ya.'},
+{t:'Límites que conviene conocer',d:'Es una autoevaluación: la calidad depende de los hechos que se capturen. No sustituye el Diagnostic Tool oficial ni la lectura de los libros, y la escala 0–4 no es de Collins. Sirve más como guía de conversación y de orden que como calificación absoluta.'}];
+document.getElementById('cases').innerHTML=K.map(k=>`<div><h3>${k.t}</h3><p>${k.d}</p></div>`).join('');
+
+const S=[['The Map (página de conceptos)','https://www.jimcollins.com/concepts.html'],['The Map — transcripción del video','https://www.jimcollins.com/media_topics/The-MapTranscript.html'],['THE MAP: Twelve Questions (PDF)','https://www.jimcollins.com/tools/THE_MAP%E2%80%93Twelve_Questions%E2%80%93Jim_Collins.pdf'],['How Great Companies Tame Technology','https://www.jimcollins.com/article_topics/articles/how-great-companies.html'],['Outputs','https://www.jimcollins.com/concepts/outputs.html'],['Five Stages of Decline','https://www.jimcollins.com/concepts/five-stages-of-decline.html'],['SMaC Recipe','https://www.jimcollins.com/concepts/smac-recipe.html'],['A Culture of Discipline','https://www.jimcollins.com/concepts/a-culture-of-discipline.html'],['BHAG','https://www.jimcollins.com/concepts/bhag.html'],['Stockdale Paradox','https://www.jimcollins.com/concepts/Stockdale-Concept.html']].concat(P.map(p=>[p.t,p.u]));
+document.getElementById('src').innerHTML=S.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
+
+addEventListener('claude:export',e=>e.detail.setRows('#src',S.map(([t,u])=>({Fuente:t,URL:u}))));
+}
+</script>
+</body>
+</html>
