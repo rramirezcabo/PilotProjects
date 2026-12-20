@@ -4,145 +4,175 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Mapa de Collins</title>
-<meta name="claude:search" content="Guía interactiva en español del Mapa de Jim Collins: cuatro etapas, doce principios, el multiplicador de la suerte y los tres resultados de una gran empresa. Se hace clic en cada principio para ver su definición, su pregunta guía, cómo aplicarlo a un caso de negocio y el papel de la tecnología. Incluye un diagnóstico por puntajes y una prueba para decidir cuándo invertir en tecnología. Parecido a un lienzo de estrategia o a un tablero de madurez organizacional.">
+<meta name="claude:search" content="Guía interactiva en español basada en el Mapa de Jim Collins: cuatro etapas, doce principios, el multiplicador de la suerte y los tres resultados de una gran empresa, en tarjetas grises con íconos turquesa y azul. Un recorrido narrado despliega el mapa paso a paso con voz y subtítulos; cada tarjeta abre su definición, pregunta guía, aplicación y papel de la tecnología. Incluye un diagnóstico por puntajes y una prueba para decidir cuándo invertir en tecnología. Parecido a un lienzo de estrategia o un marco de madurez organizacional.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f4e9e4);--mut:light-dark(#5a4d48,#c2b1aa);
---teal:light-dark(#0d7680,#5cc0c8);--cla:light-dark(#990f3d,#ee7a9b);--card:light-dark(#fff4f0,#2a201c);--line:light-dark(#e8bfb4,#4a3a34);--tealbg:light-dark(#0d7680,#0f5960)}
+--bg:light-dark(#ffffff,#0e1a22);--ink:light-dark(#1a1a1a,#eef3f5);--mut:light-dark(#6b6b6b,#a9b8c0);--gr:light-dark(#919191,#8aa0ab);
+--in:light-dark(#f5f5f5,#13232d);--st:light-dark(#e2e2e2,#1b2f3b);--hd:light-dark(#f5f5f5,#162934);--hov:light-dark(#d3d3d3,#264252);--div:light-dark(#f3f3f3,#0e1a22);--out:light-dark(#e0e0e0,#1f3542);
+--t1:#78c0c0;--t2:light-dark(#a8d8d8,#4f8f95);--d:light-dark(#004878,#9ed3e6);--d2:light-dark(#186078,#78c0c0);--red:light-dark(#d93630,#ff6b61);
+--panel:light-dark(#f5f5f5,#13232d);--line:light-dark(#d6d6d6,#2b4250);--blue:light-dark(#004878,#0a2f45)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
-h1{font-size:clamp(32px,5vw,52px)}
+h1,h2,h3,.nar,.lab,.sh,.pb,.stH{font-family:"Archivo Narrow","Arial Narrow",Archivo,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
 h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
-h3{font-size:19px;margin-bottom:6px}
+h3{font-size:20px;margin-bottom:6px}
 p{margin:0 0 10px;max-width:70ch}
-a{color:var(--teal)}
+a{color:var(--d2)}
 .lede{font-size:18px;color:var(--mut);margin-top:10px}
-nav.scroll{display:flex;gap:18px;padding:10px 0 0;white-space:nowrap}
-nav.scroll a{font-weight:600;text-decoration:none}
-.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--mut)}
+nav.scroll{display:flex;gap:20px;padding-top:12px;white-space:nowrap;overflow-x:auto}
+nav.scroll a{font-weight:600;text-decoration:none;color:var(--red)}
+
+/* Narración */
+.nar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--blue);color:#fff;border-radius:4px;padding:12px 14px;margin-top:18px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl button{font:inherit;font-size:16px;font-weight:700;min-height:44px;min-width:44px;padding:6px 14px;border-radius:4px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.ctl button.play{background:#fff;color:#004878}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:15px;min-height:44px}
+.ctl input{width:20px;height:20px;accent-color:#78c0c0}
+.sub{font-family:Archivo,sans-serif;font-size:17px;line-height:1.45}
+.sub small{display:block;font-size:13px;opacity:.8;margin-bottom:2px}
+.prog{height:4px;background:rgba(255,255,255,.25);border-radius:2px;margin-top:8px}.prog i{display:block;height:4px;background:#78c0c0;border-radius:2px;width:0}
+@media(max-width:700px){.nar{grid-template-columns:minmax(0,1fr)}}
 
 /* Mapa */
-.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) 34px repeat(2,minmax(0,1fr)) minmax(0,.85fr);gap:10px;margin-top:22px}
-.lab{grid-row:1;font-weight:800;font-size:13px;color:var(--mut)}
-.lab.in1{grid-column:1/6}.lab.out{grid-column:6}
-.st{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:6px;padding:12px}
-.st h3{font-size:15px;color:var(--teal);margin-bottom:2px}
-.st small{font-size:13px;color:var(--mut)}
-.pb{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:6px;padding:10px;min-height:44px;cursor:pointer}
-.pb b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
-.pb:hover{border-color:var(--teal)}
-.pb:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--cla);outline-offset:2px}
-.pb[aria-pressed=true]{background:var(--tealbg);border-color:var(--tealbg);color:#fff}
-.pb[aria-pressed=true] b{background:#fff;color:var(--tealbg)}
-.gate{display:flex;align-items:center;justify-content:center;position:relative}
-.gate::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed var(--cla)}
-.gate span{position:relative;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--bg);color:var(--cla);font-weight:800;font-size:13px;padding:8px 2px}
-.outs{background:var(--ink);color:var(--bg);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.outs h3{font-size:15px;color:var(--bg)}
-.outs .pb{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
-.outs .pb b{background:var(--bg);color:var(--ink)}
-.mult{grid-column:1/6}
-.mult .pb{width:100%;justify-content:center;border-style:dashed;border-color:var(--cla)}
-.arrow{grid-column:1/6;height:10px;border-bottom:3px solid var(--ink);position:relative;margin-top:-4px}
-.arrow::after{content:"";position:absolute;right:-2px;bottom:-8px;border:6px solid transparent;border-left:10px solid var(--ink)}
-.c1{grid-column:1;grid-row:2}.c2{grid-column:2;grid-row:2}.cg{grid-column:3;grid-row:2}.c3{grid-column:4;grid-row:2}.c4{grid-column:5;grid-row:2}.co{grid-column:6;grid-row:2/5}
-.mult{grid-row:4}.arrow{grid-row:3}
-@media(max-width:860px){
-.map{grid-template-columns:minmax(0,1fr)}
-.lab,.c1,.c2,.cg,.c3,.c4,.co,.mult,.arrow{grid-column:1;grid-row:auto}
-.arrow{display:none}
-.gate{min-height:40px}.gate::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:3px dashed var(--cla)}
-.gate span{writing-mode:horizontal-tb;transform:none;padding:2px 10px}
+.map{display:grid;gap:0 10px;margin-top:16px;grid-template-columns:repeat(2,minmax(0,1fr)) 30px repeat(3,minmax(0,1fr)) minmax(0,1.05fr);
+grid-template-areas:"li li li li li li lo" "s1 s2 g s3 s4 m out"}
+.lab{font-weight:700;font-size:16px;letter-spacing:.02em;padding:4px 0 8px;color:var(--ink)}
+#lin{grid-area:li}#lout{grid-area:lo}
+#st1{grid-area:s1}#st2{grid-area:s2}#gate{grid-area:g}#st3{grid-area:s3}#st4{grid-area:s4}#stm{grid-area:m}#outs{grid-area:out}
+.stg{background:var(--st);display:flex;flex-direction:column;box-shadow:2px 3px 5px -3px rgba(0,0,0,.5)}
+.stH{background:var(--hd);text-align:center;padding:10px 6px 12px;border-bottom:6px solid var(--div)}
+.stH b{display:block;font-size:17px}.stH span{display:block;font-size:14px;color:var(--gr);line-height:1.2}
+.pb{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;font:inherit;font-family:"Archivo Narrow",sans-serif;font-weight:500;font-size:15px;line-height:1.2;color:var(--ink);background:transparent;border:0;border-bottom:6px solid var(--div);padding:12px 8px 14px;min-height:44px;cursor:pointer;text-align:center}
+.pb:last-child{border-bottom:0}
+.pb svg{width:62px;height:62px;flex:none}
+.pb:hover{background:var(--hov)}
+.pb:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pb[aria-pressed=true]{background:#004878;color:#fff}
+.pb[aria-pressed=true] svg{background:#fff;border-radius:50%}
+.pb .num{font-size:13px;color:var(--gr)}.pb[aria-pressed=true] .num{color:#cfe8ea}
+#stm .stH{background:var(--hd)}
+#stm{background:var(--st)}
+#stm .pb{flex:1;justify-content:center}
+#outs{background:var(--out);box-shadow:2px 3px 5px -3px rgba(0,0,0,.5);display:flex;flex-direction:column}
+#outs .pb{flex:1;justify-content:center;border-bottom:2px solid var(--div);font-weight:700;font-size:16px}
+#gate{position:relative;display:flex;align-items:center;justify-content:center}
+#gate::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed var(--red)}
+#gate span{position:relative;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--bg);color:var(--red);font-weight:700;font-size:14px;padding:8px 2px;font-family:"Archivo Narrow",sans-serif}
+@media(max-width:1020px){
+.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-template-areas:"li li" "s1 s2" "g g" "s3 s4" "m m" "lo lo" "out out"}
+#gate{min-height:34px}#gate::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:3px dashed var(--red)}
+#gate span{writing-mode:horizontal-tb;transform:none;padding:2px 10px}
+#stm .pb,#outs .pb{flex-direction:row;justify-content:flex-start;text-align:left;gap:12px}
+#outs{flex-direction:row;flex-wrap:wrap}#outs .pb{flex:1 1 200px;border-bottom:0}
 }
+@media(max-width:520px){
+.map{grid-template-columns:minmax(0,1fr);grid-template-areas:"li" "s1" "s2" "g" "s3" "s4" "m" "lo" "out"}
+.stg .pb{flex-direction:row;text-align:left;gap:12px;justify-content:flex-start}
+.pb svg{width:48px;height:48px}
+}
+/* estados del recorrido */
+.map.narr .pb,.map.narr .stH,.map.narr #gate{opacity:.3}
+.map.narr .seen{opacity:1!important}
+.map .cur{opacity:1!important;box-shadow:inset 0 0 0 3px var(--red)}
+@media(prefers-reduced-motion:no-preference){.pb,.stH,#gate{transition:opacity .45s,background .15s}}
 
 /* Detalle */
-.det{margin-top:18px;background:var(--card);border-radius:6px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.det{margin-top:18px;background:var(--panel);padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;box-shadow:2px 3px 5px -3px rgba(0,0,0,.5)}
 @media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
-.det .tag{font-size:13px;font-weight:600;color:var(--teal)}
-.det h2{margin:4px 0 12px}
-blockquote{margin:12px 0;padding-left:12px;border-left:3px solid var(--teal);font-style:italic;color:var(--mut)}
-.q{background:var(--tealbg);color:#fff;border-radius:6px;padding:12px 14px;margin:12px 0;font-weight:600}
+.dh{display:flex;gap:14px;align-items:center;margin:6px 0 12px}.dh svg{width:64px;height:64px;flex:none}
+.tag{font-size:14px;font-weight:600;color:var(--d2)}
+blockquote{margin:12px 0;padding-left:12px;border-left:3px solid var(--t1);font-style:italic;color:var(--mut)}
+.q{background:#004878;color:#fff;padding:12px 14px;margin:12px 0;font-weight:600}
 .q small{display:block;font-weight:400;opacity:.85;font-size:13px}
 ul{margin:4px 0 12px;padding-left:20px}li{margin-bottom:4px}
-.tech{border:2px solid var(--cla);border-radius:6px;padding:12px 14px;margin-top:6px}
-.tech h3{color:var(--cla);font-size:16px}
-.note{font-size:13px;color:var(--mut)}
+.tech{border:2px solid var(--red);padding:12px 14px;margin-top:6px}
+.tech h3{color:var(--red);font-size:17px}
 
-/* Escalera tecnologia */
-.dark{background:var(--ink);color:var(--bg)}
-.dark a{color:light-dark(#8fd7dd,#0d7680)}
-.dark .lede{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+/* Tecnología */
+.dark{background:var(--blue);color:#fff}
+.dark .lede{color:#d7e7ee}
+.dark a{color:#a8d8d8}
 .rule{font-size:clamp(20px,2.6vw,28px);font-weight:600;max-width:34ch;line-height:1.3;margin:6px 0 20px}
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.ladder{grid-template-columns:minmax(0,1fr)}}
-.rung{border-radius:6px;padding:14px;background:color-mix(in srgb,var(--bg) 9%,transparent)}
-.rung .lv{display:inline-block;font-size:13px;font-weight:800;padding:3px 8px;border-radius:4px;margin-bottom:8px}
-.lv.no{background:#c9c0bc;color:#1a1817}.lv.ver{background:#e6b84a;color:#1a1817}.lv.si{background:#5cc0c8;color:#06222e}.lv.cuid{background:#ee7a9b;color:#1a1817}
-.rung h3{font-size:16px}
-.rung p{font-size:15px}
+.rung{padding:14px;background:rgba(255,255,255,.08)}
+.lv{display:inline-block;font-size:13px;font-weight:700;padding:3px 8px;margin-bottom:8px;color:#0e1a22}
+.lv.no{background:#c9c9c9}.lv.ver{background:#a8d8d8}.lv.si{background:#78c0c0}.lv.cuid{background:#e6866e}
+.rung h3{font-size:17px}.rung p{font-size:15px}
 
-/* Diagnostico */
+/* Diagnóstico */
 .dg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:10px}
 @media(max-width:900px){.dg{grid-template-columns:minmax(0,1fr)}}
 label{font-weight:600;font-size:15px}
-input[type=text],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;min-height:44px}
+input[type=text],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-height:44px}
 textarea{min-height:80px;resize:vertical}
 .row{display:grid;grid-template-columns:28px minmax(0,1fr) 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.row b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.row b{width:26px;height:26px;border-radius:50%;background:#004878;color:#fff;display:grid;place-items:center;font-size:13px}
 .row span{font-size:15px}
-.row.first span{color:var(--cla);font-weight:800}
+.row.first span{color:var(--red);font-weight:700}
 @media(max-width:480px){.row{grid-template-columns:28px minmax(0,1fr)}.row select{grid-column:2}}
-.sh{font-size:13px;font-weight:800;color:var(--teal);margin-top:14px}
+.sh{font-size:15px;font-weight:700;color:var(--d2);margin-top:14px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-button.b{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-button.b.pri{background:var(--ink);color:var(--bg)}
-.res{background:var(--card);border-radius:6px;padding:18px;position:sticky;top:12px;align-self:start}
+button.b{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:4px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.b.pri{background:#004878;border-color:#004878;color:#fff}
+.res{background:var(--panel);padding:18px;position:sticky;top:12px;align-self:start;box-shadow:2px 3px 5px -3px rgba(0,0,0,.5)}
 @media(max-width:900px){.res{position:static}}
-.verdict{font-size:20px;font-weight:800;line-height:1.2;padding:12px 14px;border-radius:6px;margin:8px 0 12px}
-.v-r{background:#990f3d;color:#fff}.v-a{background:#e6b84a;color:#1a1817}.v-v{background:#0d7680;color:#fff}
-.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
-.bars i{display:block;height:12px;border-radius:3px;background:var(--teal)}
-.bars .tr{background:var(--line);border-radius:3px}
+.verdict{font-size:20px;font-weight:700;line-height:1.2;padding:12px 14px;margin:8px 0 12px;font-family:"Archivo Narrow",sans-serif}
+.v-r{background:#d93630;color:#fff}.v-a{background:#e6b84a;color:#1a1a1a}.v-v{background:#186078;color:#fff}
+.bars div{display:grid;grid-template-columns:110px minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bars i{display:block;height:12px;background:var(--t1)}
+.bars .tr{background:var(--st)}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;font-weight:400}
-.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--teal)}
-.big{font-size:40px;font-weight:800;line-height:1;color:var(--cla)}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#186078}
+.big{font-size:44px;font-weight:700;line-height:1;color:var(--red);font-family:"Archivo Narrow",sans-serif}
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 28px}
-.cases h3{color:var(--teal)}
+.cases h3{color:var(--d2)}
 footer{font-size:14px;color:var(--mut)}
 footer ul{columns:2 260px}
-@media(prefers-reduced-motion:no-preference){.pb{transition:background .15s,border-color .15s}}
 </style>
 </head>
 <body>
 
 <header class="band" style="padding-bottom:0">
 <div class="in">
-<h1>El Mapa de Jim Collins, aplicado a casos de negocio</h1>
-<p class="lede">Doce principios en cuatro etapas llevan a tres resultados. Haz clic en cualquier principio para consultarlo. La línea punteada marca dónde entra la tecnología: como acelerador, nunca como punto de partida.</p>
-<nav class="scroll"><a href="#mapa">Mapa</a><a href="#tecnologia">Lugar de la tecnología</a><a href="#diagnostico">Diagnóstico</a><a href="#usos">Usos del artefacto</a><a href="#fuentes">Fuentes</a></nav>
+<h1>El Mapa: qué hace grande a una empresa</h1>
+<p class="lede">Guía de estudio en español basada en el Mapa de Jim Collins. Reproduce el recorrido narrado o toca cualquier tarjeta. La línea roja marca dónde entra la tecnología.</p>
+<nav class="scroll"><a href="#mapa">Mapa</a><a href="#tecnologia">Lugar de la tecnología</a><a href="#diagnostico">Diagnóstico</a><a href="#usos">Usos</a><a href="#fuentes">Fuentes</a><a href="https://www.jimcollins.com/concepts.html">Videos de Jim Collins ↗</a></nav>
 </div>
 </header>
 
-<section class="band" id="mapa" style="padding-top:8px">
+<section class="band" id="mapa" style="padding-top:0">
 <div class="in">
+<div class="nar" role="region" aria-label="Recorrido narrado">
+ <div class="ctl">
+  <button type="button" class="play" id="play">▶ Recorrido</button>
+  <button type="button" id="prev" aria-label="Paso anterior">‹</button>
+  <button type="button" id="next" aria-label="Paso siguiente">›</button>
+  <label><input type="checkbox" id="voz" checked> Voz</label>
+ </div>
+ <div><div class="sub" id="sub" aria-live="polite"><small>Recorrido narrado · 17 pasos · unos 4 minutos</small>Pulsa “Recorrido”: el mapa se despliega etapa por etapa con voz y subtítulos, como en la explicación original.</div><div class="prog"><i id="bar"></i></div></div>
+</div>
+
 <div class="map" id="map">
- <div class="lab in1">Entradas: el camino</div>
- <div class="lab out">Salidas: el destino</div>
- <div class="st c1"><h3>Etapa 1</h3><small>Personas disciplinadas</small><div id="s1" style="display:contents"></div></div>
- <div class="st c2"><h3>Etapa 2</h3><small>Pensamiento disciplinado</small><div id="s2" style="display:contents"></div></div>
- <div class="gate cg" aria-hidden="true"><span>Aquí entra la tecnología</span></div>
- <div class="st c3"><h3>Etapa 3</h3><small>Acción disciplinada</small><div id="s3" style="display:contents"></div></div>
- <div class="st c4"><h3>Etapa 4</h3><small>Construir para perdurar</small><div id="s4" style="display:contents"></div></div>
- <div class="outs co"><h3>Qué es una gran empresa</h3><div id="so" style="display:contents"></div></div>
- <div class="arrow" aria-hidden="true"></div>
- <div class="mult" id="sm"></div>
+ <div class="lab" id="lin">ENTRADAS · el camino</div>
+ <div class="lab" id="lout">SALIDAS · el destino</div>
+ <div class="stg" id="st1"><div class="stH" id="h1"><b>ETAPA 1</b><span>Personas disciplinadas</span></div></div>
+ <div class="stg" id="st2"><div class="stH" id="h2"><b>ETAPA 2</b><span>Pensamiento disciplinado</span></div></div>
+ <div id="gate" aria-hidden="true"><span>La tecnología entra aquí</span></div>
+ <div class="stg" id="st3"><div class="stH" id="h3"><b>ETAPA 3</b><span>Acción disciplinada</span></div></div>
+ <div class="stg" id="st4"><div class="stH" id="h4"><b>ETAPA 4</b><span>Construir para perdurar</span></div></div>
+ <div class="stg" id="stm"><div class="stH" id="hm"><b>AMPLIFICADO</b><span>por el multiplicador 10X</span></div></div>
+ <div id="outs"></div>
 </div>
 
 <article class="det" id="det" aria-live="polite"></article>
@@ -155,7 +185,7 @@ footer ul{columns:2 260px}
 <p class="rule">“Technology is an accelerator of greatness already in place, never the principal cause of greatness or decline.”</p>
 <p class="lede">En el estudio <i>Good to Great</i>, el 80% de los ejecutivos entrevistados no mencionó la tecnología entre los cinco factores principales de su transformación. Aun así, las 11 empresas se volvieron pioneras en tecnología, y lo hicieron después de su ruptura, por lo general años después. Nucor apostó por la colada continua de planchón delgado más de diez años después de empezar a superar al mercado. Las lecturas que Collins asigna a la pregunta 5 (el Erizo) incluyen el capítulo de <i>Good to Great</i> sobre aceleradores tecnológicos. Por eso la tecnología se decide justo al pasar del pensamiento a la acción.</p>
 <div class="ladder" id="ladder"></div>
-<p class="note" style="margin-top:14px;color:inherit;opacity:.75">La cita, las cifras y el caso Nucor son de Collins (“How Great Companies Tame Technology”, Newsweek, 2002). Los niveles de esta escalera y su redacción son una interpretación aplicada para casos de negocio.</p>
+<p class="note" style="margin-top:14px;color:#d7e7ee">La cita, las cifras y el caso Nucor son de Collins (“How Great Companies Tame Technology”, Newsweek, 2002). Los niveles de esta escalera y su redacción son una interpretación aplicada para casos de negocio.</p>
 </div>
 </section>
 
@@ -186,7 +216,7 @@ footer ul{columns:2 260px}
 </div>
 </section>
 
-<section class="band" id="usos" style="background:var(--card)">
+<section class="band" id="usos" style="background:var(--panel)">
 <div class="in">
 <h2>Para qué sirve este artefacto, y para qué no</h2>
 <div class="cases" id="cases"></div>
@@ -197,13 +227,32 @@ footer ul{columns:2 260px}
 <div class="in">
 <h3 style="color:var(--ink)">Fuentes oficiales consultadas (jimcollins.com, diciembre 2026)</h3>
 <ul id="src"></ul>
-<p>El Mapa, sus conceptos y las doce preguntas son © Jim Collins / The Good to Great Project LLC. Aquí aparecen resumidos en español con palabras propias y traducción libre, para uso personal o interno, con citas breves en inglés. Para el texto completo, consulta las fuentes. La escala 0–4, la prueba de tecnología y los veredictos son una herramienta de apoyo, no el <a href="https://www.jimcollins.com/tools/diagnostic-tool.pdf">Good to Great Diagnostic Tool</a> oficial.</p>
+<p>Esta es una guía de estudio independiente, sin afiliación con Jim Collins ni con The Good to Great Project LLC. El Mapa, sus conceptos y las doce preguntas son © Jim Collins. Aquí aparecen resumidos en español con palabras propias y traducción libre, para uso personal o interno, con citas breves en inglés. Los íconos y el guion de la narración son originales de esta guía; las ilustraciones y los videos oficiales están en jimcollins.com. La escala 0–4, la prueba de tecnología y los veredictos son una herramienta de apoyo, no el <a href="https://www.jimcollins.com/tools/diagnostic-tool.pdf">Good to Great Diagnostic Tool</a> oficial.</p>
 </div>
 </footer>
 
 <script>
 {
 const U='https://www.jimcollins.com/concepts/';
+const T='var(--t1)',L='var(--t2)',D='var(--d)';
+const I={
+p1:`<rect x="6" y="52" width="52" height="4" fill="${L}"/><rect x="8" y="44" width="9" height="8" fill="${L}"/><rect x="18" y="36" width="9" height="16" fill="${T}"/><rect x="28" y="28" width="9" height="24" fill="${T}"/><rect x="38" y="20" width="9" height="32" fill="${T}"/><rect x="48" y="12" width="9" height="40" fill="${D}"/>`,
+p2:`<rect x="5" y="16" width="54" height="30" rx="6" fill="${T}"/><rect x="10" y="21" width="9" height="10" rx="1" fill="#fff"/><rect x="22" y="21" width="9" height="10" rx="1" fill="#fff"/><rect x="34" y="21" width="9" height="10" rx="1" fill="#fff"/><rect x="47" y="21" width="8" height="20" rx="1" fill="${L}"/><circle cx="18" cy="47" r="6" fill="${D}"/><circle cx="45" cy="47" r="6" fill="${D}"/>`,
+p3:`<circle cx="32" cy="32" r="25" fill="${L}"/><path d="M19 17l13 17 13-17M32 34v15" stroke="${D}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+p4:`<rect x="8" y="38" width="8" height="16" fill="${L}"/><rect x="19" y="30" width="8" height="24" fill="${T}"/><rect x="30" y="42" width="8" height="12" fill="${L}"/><circle cx="42" cy="22" r="11" fill="none" stroke="${D}" stroke-width="5"/><path d="M50 30l8 8" stroke="${D}" stroke-width="6" stroke-linecap="round"/>`,
+p5:`<circle cx="23" cy="25" r="15" fill="${T}" fill-opacity=".6"/><circle cx="41" cy="25" r="15" fill="${T}" fill-opacity=".6"/><circle cx="32" cy="40" r="15" fill="${T}" fill-opacity=".6"/><circle cx="32" cy="30" r="5" fill="${D}"/>`,
+p6:`<circle cx="32" cy="32" r="19" fill="none" stroke="${T}" stroke-width="8"/><circle cx="32" cy="32" r="5" fill="${D}"/><path d="M32 13v38M13 32h38" stroke="${T}" stroke-width="3"/><path d="M50 9a28 28 0 0 1 9 17" stroke="${D}" stroke-width="3.5" fill="none"/><path d="M54 27l5 1 2-6z" fill="${D}"/>`,
+p7:`<path d="M6 56C20 50 22 36 34 32S54 20 58 8" stroke="${L}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="14" cy="52" r="3.5" fill="${D}"/><circle cx="26" cy="40" r="3.5" fill="${D}"/><circle cx="40" cy="29" r="3.5" fill="${D}"/><circle cx="51" cy="19" r="3.5" fill="${D}"/><path d="M58 8V0" stroke="${D}" stroke-width="2"/>`,
+p8:`<path d="M5 50L57 18" stroke="${L}" stroke-width="2" stroke-dasharray="3 3"/><circle cx="12" cy="46" r="3" fill="${T}"/><circle cx="21" cy="40" r="3" fill="${T}"/><circle cx="30" cy="35" r="3" fill="${T}"/><circle cx="47" cy="24" r="9" fill="${D}"/>`,
+p9:`<path d="M32 6l21 8v15c0 14-9 24-21 29C20 53 11 43 11 29V14z" fill="${T}"/><text x="32" y="42" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="Archivo,sans-serif">?</text>`,
+p10:`<circle cx="32" cy="32" r="24" fill="${L}"/><circle cx="32" cy="32" r="19" fill="#fff"/><path d="M32 32V17M32 32l10 6" stroke="${D}" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="${D}"/><circle cx="51" cy="51" r="7" fill="none" stroke="${T}" stroke-width="4" stroke-dasharray="3 2.5"/>`,
+p11:`<path d="M4 56L26 18l10 16 6-8 18 30z" fill="${T}"/><path d="M26 18l5 8-5 3-5-3z" fill="#fff"/><path d="M26 18V4" stroke="${D}" stroke-width="2.5"/><path d="M26 4h12l-3 4 3 4H26" fill="${D}"/><circle cx="32" cy="50" r="4" fill="${D}"/>`,
+p12:`<rect x="8" y="22" width="26" height="26" rx="5" fill="${T}" transform="rotate(-12 21 35)"/><circle cx="15" cy="30" r="2.6" fill="#fff"/><circle cx="21" cy="35" r="2.6" fill="#fff"/><circle cx="27" cy="40" r="2.6" fill="#fff"/><rect x="32" y="14" width="24" height="24" rx="5" fill="${D}" transform="rotate(10 44 26)"/><circle cx="39" cy="21" r="2.4" fill="#fff"/><circle cx="49" cy="31" r="2.4" fill="#fff"/>`,
+oA:`<rect x="8" y="38" width="12" height="18" fill="${L}"/><rect x="26" y="26" width="12" height="30" fill="${T}"/><rect x="44" y="12" width="12" height="44" fill="${D}"/>`,
+oB:`<circle cx="32" cy="32" r="25" fill="${L}"/><circle cx="32" cy="32" r="16" fill="${T}"/><circle cx="32" cy="32" r="7" fill="${D}"/>`,
+oC:`<path d="M16 6h32M16 58h32M20 6c0 16 24 16 24 26S20 42 20 58M44 6c0 16-24 16-24 26s24 10 24 26" stroke="${D}" stroke-width="3.5" fill="none"/><path d="M24 54c2-8 14-8 16 0z" fill="${T}"/><path d="M25 14h14c-2 6-12 6-14 0z" fill="${T}"/>`
+};
+const svg=id=>`<svg viewBox="0 0 64 64" aria-hidden="true">${I[id]}</svg>`;
 const P=[
 {n:1,s:1,t:'Cultivar liderazgo Nivel 5',k:'Good to Great',u:U+'level-five-leadership.html',
 d:'Combinación poderosa de humildad personal y voluntad indomable. El líder Nivel 5 es muy ambicioso, pero su ambición es primero para la causa y la organización, no para sí mismo. Suele ser reservado, y motiva más con estándares inspirados que con una personalidad inspiradora. Todas las transiciones de bueno a grandioso del estudio empezaron con un líder Nivel 5.',
@@ -297,30 +346,90 @@ const O=[
 ];
 const SN={1:'Etapa 1 · Personas disciplinadas',2:'Etapa 2 · Pensamiento disciplinado',3:'Etapa 3 · Acción disciplinada',4:'Etapa 4 · Construir para perdurar',5:'Multiplicador 10X · atraviesa todo el mapa'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const btn=(id,num,t)=>`<button class="pb" type="button" data-id="${id}" aria-pressed="false"><b>${num}</b><span>${esc(t)}</span></button>`;
-[1,2,3,4].forEach(s=>{document.getElementById('s'+s).innerHTML=P.filter(p=>p.s===s).map(p=>btn('p'+p.n,p.n,p.t)).join('')});
-document.getElementById('sm').innerHTML=btn('p12',12,'Amplificado por el multiplicador 10X: obtener un alto retorno sobre la suerte');
-document.getElementById('so').innerHTML=O.map(o=>btn('o'+o.n,o.n,o.t)).join('');
+const $=i=>document.getElementById(i);
+const card=(id,num,t)=>`<button class="pb" type="button" id="b-${id}" data-id="${id}" aria-pressed="false">${svg(id)}<span>${num?`<span class="num">${num}</span> `:''}${esc(t)}</span></button>`;
+const box={1:'st1',2:'st2',3:'st3',4:'st4',5:'stm'};
+P.forEach(p=>$(box[p.s]).insertAdjacentHTML('beforeend',card('p'+p.n,p.n,p.t)));
+$('outs').innerHTML=O.map(o=>card('o'+o.n,'',o.t)).join('');
 
-const det=document.getElementById('det');
+const det=$('det');
 function show(id){
  document.querySelectorAll('.pb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
  if(id[0]==='o'){const o=O.find(x=>'o'+x.n===id);
-  det.innerHTML=`<div><div class="tag">Salida ${o.n} · cómo se sabe que una empresa es grande</div><h2>${esc(o.t)}</h2><p>${esc(o.d)}</p><p class="note">Fuente: <a href="${o.u}">Outputs — jimcollins.com</a></p></div><div><div class="q">${esc(o.q)}<small>Pregunta de verificación para tu caso (no es una de las doce de Collins)</small></div><p>Las salidas definen el destino; las entradas (los doce principios) son el camino. Collins advierte que en cuanto te consideras grande, empieza tu deslizamiento hacia la mediocridad.</p></div>`;
+  det.innerHTML=`<div><div class="tag">Salida ${o.n} · cómo se sabe que una empresa es grande</div><div class="dh">${svg(id)}<h2 style="margin:0">${esc(o.t)}</h2></div><p>${esc(o.d)}</p><p class="note">Fuente: <a href="${o.u}">Outputs — jimcollins.com</a></p></div><div><div class="q">${esc(o.q)}<small>Pregunta de verificación para tu caso (no es una de las doce de Collins)</small></div><p>Las salidas definen el destino; las entradas (los doce principios) son el camino. Collins advierte que en cuanto te consideras grande, empieza tu deslizamiento hacia la mediocridad.</p></div>`;
  } else {const p=P.find(x=>'p'+x.n===id);
-  det.innerHTML=`<div><div class="tag">${SN[p.s]} · principio ${p.n} de 12 · ${esc(p.k)}</div><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><blockquote>“${esc(p.c)}”</blockquote><div class="q">${esc(p.q)}<small>Pregunta ${p.n} de las doce de Collins (traducción libre)</small></div><p class="note">Fuente: <a href="${p.u}">${p.u.replace('https://www.','')}</a></p></div>
+  det.innerHTML=`<div><div class="tag">${SN[p.s]} · principio ${p.n} de 12 · ${esc(p.k)}</div><div class="dh">${svg(id)}<h2 style="margin:0">${esc(p.t)}</h2></div><p>${esc(p.d)}</p><blockquote>“${esc(p.c)}”</blockquote><div class="q">${esc(p.q)}<small>Pregunta ${p.n} de las doce de Collins (traducción libre)</small></div><p class="note">Fuente: <a href="${p.u}">${p.u.replace('https://www.','')}</a></p></div>
   <div><h3>Cómo aplicarlo a un caso</h3><ul>${p.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Señal de alarma</h3><p>${esc(p.w)}</p><div class="tech"><h3>Papel de la tecnología aquí</h3><p style="margin:0">${esc(p.x)}</p></div><p class="note" style="margin-top:8px">Columna derecha: interpretación aplicada a partir del texto de Collins.</p></div>`;}
 }
-document.getElementById('map').addEventListener('click',e=>{const b=e.target.closest('.pb');if(b)show(b.dataset.id)});
+$('map').addEventListener('click',e=>{const b=e.target.closest('.pb');if(b){stop();show(b.dataset.id)}});
+
+/* Recorrido narrado: guion propio que sigue el orden de la explicación de Collins */
+const N=[
+{h:['lin','lout'],t:'Este es el mapa para construir una gran organización. Tiene dos partes: entradas y salidas. Las entradas son el camino, cómo se llega. Las salidas definen el destino: qué es, en realidad, una gran empresa.'},
+{h:['h1','h2','h3','h4'],t:'El camino es una secuencia de cuatro etapas: personas disciplinadas, pensamiento disciplinado, acción disciplinada y construir para perdurar. Las tres primeras llevan la palabra disciplina, porque esa es la esencia.'},
+{h:['p1'],d:'p1',t:'Todo empieza con las personas. Primero, el liderazgo Nivel 5: humildad personal combinada con una voluntad indomable, con la ambición puesta en la causa y no en uno mismo. Cada transición de bueno a grandioso del estudio empezó con un líder así.'},
+{h:['p2'],d:'p2',t:'Lo primero que hacen estos líderes es decidir quién: subir a las personas correctas al autobús, en los asientos clave, y solo después decidir a dónde manejar.'},
+{h:['p3'],d:'p3',t:'La etapa dos es el pensamiento disciplinado. Empieza por abrazar el genio del Y y rechazar la tiranía del O: propósito y utilidad, corto y largo plazo, ejecución e innovación, al mismo tiempo.'},
+{h:['p4'],d:'p4',t:'Después viene enfrentar los hechos brutales viviendo la paradoja Stockdale: aceptar la realidad más dura y, a la vez, no perder nunca la fe en que se prevalecerá al final.'},
+{h:['p5'],d:'p5',t:'Con eso aparece la tracción del concepto del Erizo, que tiene tres círculos: lo que te apasiona, aquello en lo que puedes ser el mejor del mundo y lo que mueve tu motor económico. Se hace más de lo que cabe en los círculos y menos de lo que no cabe.'},
+{h:['gate'],t:'Justo aquí, al pasar del pensamiento a la acción, es donde la tecnología puede entrar: como acelerador de lo que ya funciona, nunca como punto de partida. Esta nota es una aplicación de esta guía, basada en el artículo de Collins sobre tecnología.'},
+{h:['p6'],d:'p6',t:'La etapa tres es la acción disciplinada. Nada ocurre en un solo momento: es como empujar un volante pesado, vuelta tras vuelta, hasta que el impulso se acumula y llega la ruptura.'},
+{h:['p7'],d:'p7',t:'Para llevar el volante a la ruptura se necesita la marcha de 20 millas: un desempeño exigente, cumplido con disciplina fanática en cada componente del volante, en buenos y en malos tiempos.'},
+{h:['p8'],d:'p8',t:'Como el mundo cambia, el volante se renueva y se extiende disparando primero balas, que son experimentos pequeños para calibrar, y después balas de cañón sobre la línea ya validada.'},
+{h:['h4','p9'],d:'p9',t:'Con las tres primeras etapas se logra una empresa exitosa, pero eso no basta. La etapa cuatro busca que la grandeza perdure, y el primer paso es no morir: paranoia productiva, reservas y márgenes de seguridad para evitar las cinco etapas del declive.'},
+{h:['p10'],d:'p10',t:'Luego toca construir relojes en lugar de dar la hora: crear una organización que funcione bien más allá de cualquier líder o de cualquier gran idea.'},
+{h:['p11'],d:'p11',t:'El estándar más alto es preservar el núcleo y estimular el progreso: valores y propósito que no cambian, prácticas que cambian siempre, y una meta grande, peluda y audaz tras otra.'},
+{h:['hm','p12'],d:'p12',t:'Sobre todo el mapa actúa un multiplicador, el retorno sobre la suerte. Las grandes empresas no tuvieron más suerte; le sacaron más provecho a la suerte que les tocó, buena o mala.'},
+{h:['lout','oA','oB','oC'],d:'oA',t:'¿Y el destino? Una gran empresa pasa tres pruebas: resultados superiores; impacto distintivo, de modo que si desapareciera dejaría un hueco difícil de llenar; y permanencia en el tiempo.'},
+{h:['lin','lout'],t:'Una última advertencia: el camino de bueno a grandioso nunca termina. En cuanto te crees grande, empiezas a deslizarte hacia la mediocridad.'}];
+const map=$('map'),ids=s=>s[0]==='p'||s[0]==='o'?'b-'+s:s;
+let step=-1,playing=false,tok=0,tmr=0,voice=null;
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function pickVoice(){if(!canSpeak)return;try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^es[-_]MX/i.test(x.lang))||v.find(x=>/^es[-_](US|419)/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang))||null}catch(e){}}
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}else{$('voz').checked=false;$('voz').disabled=true;$('voz').parentNode.lastChild.textContent=' Voz no disponible: subtítulos'}
+function paint(){
+ map.classList.toggle('narr',step>=0&&step<N.length-1);
+ map.querySelectorAll('.seen,.cur').forEach(e=>e.classList.remove('seen','cur'));
+ if(step<0)return;
+ for(let k=0;k<=step;k++)N[k].h.forEach(h=>{const e=$(ids(h));if(e)e.classList.add('seen')});
+ N[step].h.forEach(h=>{const e=$(ids(h));if(e)e.classList.add('cur')});
+ if(step===N.length-1)map.querySelectorAll('.cur').forEach(e=>e.classList.remove('cur'));
+}
+function go(k){
+ step=Math.max(0,Math.min(N.length-1,k));const s=N[step];
+ $('sub').innerHTML=`<small>Paso ${step+1} de ${N.length}</small>${esc(s.t)}`;
+ $('bar').style.width=((step+1)/N.length*100)+'%';
+ if(s.d)show(s.d);
+ paint();
+ if(playing)say(s.t);
+}
+function say(t){
+ const my=++tok;clearTimeout(tmr);
+ const done=()=>{if(my!==tok||!playing)return;if(step<N.length-1)go(step+1);else stop(true)};
+ if(canSpeak&&$('voz').checked){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';if(voice)u.voice=voice;u.rate=1;
+   u.onend=done;u.onerror=()=>{tmr=setTimeout(done,Math.max(4000,t.length*60))};
+   speechSynthesis.speak(u);tmr=setTimeout(done,t.length*95+6000);return}catch(e){}
+ }
+ tmr=setTimeout(done,Math.max(4500,t.length*62));
+}
+function stop(end){playing=false;tok++;clearTimeout(tmr);try{canSpeak&&speechSynthesis.cancel()}catch(e){}
+ $('play').textContent=end?'↺ Repetir':'▶ Recorrido';if(end){map.classList.remove('narr')}}
+$('play').addEventListener('click',()=>{if(playing){stop();return}
+ playing=true;$('play').textContent='❚❚ Pausa';go(step<0||step>=N.length-1?0:step)});
+$('next').addEventListener('click',()=>go(step+1));
+$('prev').addEventListener('click',()=>go(step-1));
+$('voz').addEventListener('change',()=>{if(playing)say(N[step].t)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(step<0)return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
 show('p5');
 
-const L=[
+const LD=[
 {lv:'no',l:'No aplica',t:'Etapa 1 · Personas',d:'La tecnología no compra liderazgo Nivel 5 ni gente correcta. Primero el quién, después la herramienta.'},
 {lv:'ver',l:'Solo para ver',t:'Etapa 2 · Pensamiento',d:'Datos sin filtro para enfrentar los hechos brutales. Filtro de entrada: ¿la tecnología encaja en los tres círculos del Erizo?'},
 {lv:'si',l:'Aquí acelera',t:'Etapa 3 · Acción',d:'Acelera un componente concreto del volante, mide la marcha de 20 millas y entra como bala antes de ser cañón.'},
 {lv:'cuid',l:'Vigilar, sin salvadores',t:'Etapa 4 · Perdurar',d:'Vigila la disrupción, nunca la uses como salvación, úsala como mecanismo del reloj y trátala como práctica, no como núcleo.'},
 {lv:'si',l:'Multiplica',t:'Retorno sobre la suerte',d:'Cada ola tecnológica le llega a todos. Gana quien le saca más retorno, porque ya tenía las etapas 1 a 3 en su lugar.'}];
-document.getElementById('ladder').innerHTML=L.map(r=>`<div class="rung"><span class="lv ${r.lv}">${r.l}</span><h3>${r.t}</h3><p>${r.d}</p></div>`).join('');
+$('ladder').innerHTML=LD.map(r=>`<div class="rung"><span class="lv ${r.lv}">${r.l}</span><h3>${r.t}</h3><p>${r.d}</p></div>`).join('');
 
 const LV=['0 · No existe','1 · Incipiente','2 · Parcial','3 · Sólido','4 · Ejemplar'];
 const C=[
@@ -335,17 +444,16 @@ const EX={caso:'Distribuidora regional de materiales',tec:'Plataforma de IA para
 const blank=()=>({caso:'',tec:'',notas:'',sc:Array(12).fill(null),ck:{}});
 let st=JSON.parse(JSON.stringify(EX)),prev=null;
 
-document.getElementById('rows').innerHTML=[1,2,3,4,5].map(s=>`<div class="sh">${SN[s]}</div>`+P.filter(p=>p.s===s).map(p=>`<div class="row" id="r${p.n}"><b>${p.n}</b><span>${esc(p.t)}</span><select id="sc${p.n}" aria-label="Puntaje del principio ${p.n}"><option value="">Sin calificar</option>${LV.map((l,i)=>`<option value="${i}">${l}</option>`).join('')}</select></div>`).join('')).join('');
-document.getElementById('checks').innerHTML=C.map(c=>`<label class="chk"><input type="checkbox" id="${c.id}"><span>${esc(c.t)} <span class="note">(principio ${c.p})</span></span></label>`).join('');
+$('rows').innerHTML=[1,2,3,4,5].map(s=>`<div class="sh">${SN[s]}</div>`+P.filter(p=>p.s===s).map(p=>`<div class="row" id="r${p.n}"><b>${p.n}</b><span>${esc(p.t)}</span><select id="sc${p.n}" aria-label="Puntaje del principio ${p.n}"><option value="">Sin calificar</option>${LV.map((l,i)=>`<option value="${i}">${l}</option>`).join('')}</select></div>`).join('')).join('');
+$('checks').innerHTML=C.map(c=>`<label class="chk"><input type="checkbox" id="${c.id}"><span>${esc(c.t)} <span class="note">(principio ${c.p})</span></span></label>`).join('');
 
-const $=i=>document.getElementById(i);
 function fill(){$('caso').value=st.caso;$('tec').value=st.tec;$('notas').value=st.notas;P.forEach(p=>$('sc'+p.n).value=st.sc[p.n-1]??'');C.forEach(c=>$(c.id).checked=!!st.ck[c.id]);calc()}
 function read(){st.caso=$('caso').value;st.tec=$('tec').value;st.notas=$('notas').value;st.sc=P.map(p=>$('sc'+p.n).value===''?null:+$('sc'+p.n).value);C.forEach(c=>st.ck[c.id]=$(c.id).checked)}
 let summary='';
 function calc(){
  const sc=st.sc,rated=sc.filter(v=>v!==null).length;
  const first=P.find(p=>sc[p.n-1]===null||sc[p.n-1]<3);
- document.querySelectorAll('.row').forEach(r=>r.classList.toggle('first',first&&r.id==='r'+first.n));
+ document.querySelectorAll('.row').forEach(r=>r.classList.toggle('first',!!first&&r.id==='r'+first.n));
  const avg=s=>{const v=P.filter(p=>p.s===s).map(p=>sc[p.n-1]).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
  const bars=[1,2,3,4,5].map(s=>{const a=avg(s);return `<div><span>${['','Personas','Pensamiento','Acción','Perdurar','Suerte'][s]}</span><span class="tr"><i style="width:${a===null?0:a/4*100}%"></i></span><span>${a===null?'—':a.toFixed(1)}</span></div>`}).join('');
  const low=n=>sc[n-1]===null||sc[n-1]<3;
@@ -362,8 +470,8 @@ function calc(){
  summary=`Mapa de Collins — ${st.caso||'Caso'}\nIniciativa: ${st.tec||'—'}\nCuello de botella: ${first?first.n+'. '+first.t:'ninguno'}\nVeredicto: ${v}. ${why}\nPuntajes: ${P.map(p=>p.n+'='+(sc[p.n-1]??'—')).join(', ')}\nPrueba de tecnología: ${ckn}/7\nNotas: ${st.notas||'—'}`;
  try{localStorage.setItem('mapaCollins.v1',JSON.stringify(st))}catch(e){}
 }
-document.getElementById('diagnostico').addEventListener('input',()=>{read();calc()});
-document.getElementById('diagnostico').addEventListener('change',()=>{read();calc()});
+$('diagnostico').addEventListener('input',()=>{read();calc()});
+$('diagnostico').addEventListener('change',()=>{read();calc()});
 $('res').addEventListener('click',async e=>{if(e.target.id!=='copiar')return;try{await navigator.clipboard.writeText(summary);$('cmsg').textContent='Copiado.'}catch(err){$('cmsg').textContent='No se pudo copiar en este visor.'}});
 function setState(n){prev=JSON.parse(JSON.stringify(st));st=n;$('deshacer').disabled=false;fill()}
 $('ejemplo').addEventListener('click',()=>setState(JSON.parse(JSON.stringify(EX))));
@@ -381,18 +489,16 @@ H?.snapshot?.(()=>({st}));
 H?.ready?H.ready(start):start(H?.data??{});
 
 const K=[
+{t:'Estudiar el Mapa en equipo',d:'El recorrido narrado presenta el mapa completo en unos 4 minutos. Sirve para abrir un taller o explicar el marco antes de diagnosticar.'},
 {t:'Antes de aprobar una inversión tecnológica',d:'ERP, IA, automatización o una plataforma digital. Califica la organización y pasa la iniciativa por la prueba de siete criterios. El veredicto distingue un acelerador de una apuesta de salvación.'},
 {t:'Revisión estratégica anual',d:'Collins sugiere trabajar las doce preguntas en equipo, una por mes durante un año. Usa el mapa en cada sesión y captura los hechos brutales.'},
 {t:'Diagnóstico de una unidad o un proyecto',d:'El mapa también aplica a un área o “minibús” dentro de la empresa. El cuello de botella dice dónde invertir primero la atención del líder.'},
 {t:'Ordenar un portafolio de iniciativas',d:'Ubica cada iniciativa en su etapa. Las de etapa 3 o 4 que dependen de un principio débil de las etapas 1 o 2 van después.'},
-{t:'Alerta temprana de declive',d:'El principio 9 incluye las cinco etapas del declive. Si la empresa crece más rápido que su capacidad de llenar asientos clave, o descarta datos negativos, actúa ya.'},
-{t:'Límites que conviene conocer',d:'Es una autoevaluación: la calidad depende de los hechos que se capturen. No sustituye el Diagnostic Tool oficial ni la lectura de los libros, y la escala 0–4 no es de Collins. Sirve más como guía de conversación y de orden que como calificación absoluta.'}];
-document.getElementById('cases').innerHTML=K.map(k=>`<div><h3>${k.t}</h3><p>${k.d}</p></div>`).join('');
+{t:'Límites que conviene conocer',d:'Es una autoevaluación: la calidad depende de los hechos que se capturen. No sustituye el Diagnostic Tool oficial, la lectura de los libros ni los videos de Collins, y la escala 0–4 no es suya.'}];
+$('cases').innerHTML=K.map(k=>`<div><h3>${k.t}</h3><p>${k.d}</p></div>`).join('');
 
-const S=[['The Map (página de conceptos)','https://www.jimcollins.com/concepts.html'],['The Map — transcripción del video','https://www.jimcollins.com/media_topics/The-MapTranscript.html'],['THE MAP: Twelve Questions (PDF)','https://www.jimcollins.com/tools/THE_MAP%E2%80%93Twelve_Questions%E2%80%93Jim_Collins.pdf'],['How Great Companies Tame Technology','https://www.jimcollins.com/article_topics/articles/how-great-companies.html'],['Outputs','https://www.jimcollins.com/concepts/outputs.html'],['Five Stages of Decline','https://www.jimcollins.com/concepts/five-stages-of-decline.html'],['SMaC Recipe','https://www.jimcollins.com/concepts/smac-recipe.html'],['A Culture of Discipline','https://www.jimcollins.com/concepts/a-culture-of-discipline.html'],['BHAG','https://www.jimcollins.com/concepts/bhag.html'],['Stockdale Paradox','https://www.jimcollins.com/concepts/Stockdale-Concept.html']].concat(P.map(p=>[p.t,p.u]));
-document.getElementById('src').innerHTML=S.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
-
-addEventListener('claude:export',e=>e.detail.setRows('#src',S.map(([t,u])=>({Fuente:t,URL:u}))));
+const S=[['The Map (página de conceptos y videos)','https://www.jimcollins.com/concepts.html'],['The Map — transcripción del video','https://www.jimcollins.com/media_topics/The-MapTranscript.html'],['THE MAP: Twelve Questions (PDF)','https://www.jimcollins.com/tools/THE_MAP%E2%80%93Twelve_Questions%E2%80%93Jim_Collins.pdf'],['How Great Companies Tame Technology','https://www.jimcollins.com/article_topics/articles/how-great-companies.html'],['Outputs','https://www.jimcollins.com/concepts/outputs.html'],['Five Stages of Decline','https://www.jimcollins.com/concepts/five-stages-of-decline.html'],['SMaC Recipe','https://www.jimcollins.com/concepts/smac-recipe.html'],['A Culture of Discipline','https://www.jimcollins.com/concepts/a-culture-of-discipline.html'],['BHAG','https://www.jimcollins.com/concepts/bhag.html'],['Stockdale Paradox','https://www.jimcollins.com/concepts/Stockdale-Concept.html']].concat(P.map(p=>[p.t,p.u]));
+$('src').innerHTML=S.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('');
 }
 </script>
 </body>
